@@ -108,52 +108,85 @@ if (example) {
      [18,40],[17,45],[17,35],[17,40],[17,40]]
   ];
   function summarise(records) {
-    const mean = values => values.reduce((sum, value) => sum + value, 0) / values.length;
     const counts = new Map();
-    for (const [hour] of records) counts.set(hour, (counts.get(hour) || 0) + 1);
-    const [hour, count] = [...counts].sort((a,b) => b[1]-a[1])[0];
+    const totals = Array(24).fill(0);
+    records.forEach(([hour,minutes],i) => {
+      totals[8] += morningMinutes[i];
+      totals[hour] += minutes;
+      counts.set(hour,(counts.get(hour) || 0) + 1);
+    });
+    const [hour,count] = [...counts].sort((a,b) => b[1]-a[1])[0];
+    // Include zero-activity days in each hourly mean so the bars sum to the daily average.
+    const hourly = totals.map(minutes => minutes / records.length);
     return {
-      hour, count, days:records.length,
+      hour, count, hourly, days:records.length,
       matches:records.map(([h])=>h===hour),
-      morning:mean(morningMinutes),
-      afternoon:mean(records.filter(([h])=>h===hour).map(([,minutes])=>minutes)),
-      average:mean(records.map(([,minutes],i)=>morningMinutes[i]+minutes))
+      average:hourly.reduce((sum,minutes)=>sum+minutes,0)
     };
   }
 
-  function drawClock(figure, pattern) {
+  function drawClock(figure, pattern, index) {
     const dial = figure.querySelector('svg');
     const caption = figure.querySelector('figcaption');
-    function add(tag, attrs, content) {
+    function add(tag, attrs, content, parent=dial) {
       const el = document.createElementNS('http://www.w3.org/2000/svg',tag);
       for (const [key,value] of Object.entries(attrs)) el.setAttribute(key,value);
       if (content) el.textContent = content;
-      dial.append(el);
+      parent.append(el);
       return el;
     }
     function point(hour, radius) {
       const angle = hour * Math.PI / 12;
-      return [160 + radius * Math.sin(angle), 160 - radius * Math.cos(angle)];
+      return [200 + radius * Math.sin(angle), 200 - radius * Math.cos(angle)];
     }
-    function interval(hour, minutes) {
-      const start = point(hour,103);
-      const end = point(hour + minutes / 60,103);
-      return add('path',{d:'M'+start+' A103 103 0 0 1 '+end, class:'interval'});
+    function ring(radius,stroke,fill='none') {
+      add('circle',{cx:200,cy:200,r:radius,stroke,fill,'stroke-width':1});
     }
-    add('circle',{cx:160,cy:160,r:116,fill:'var(--face)',stroke:'var(--grid)','stroke-width':1});
-    add('circle',{cx:160,cy:160,r:103,stroke:'var(--track)','stroke-width':12});
-    for (let i=0; i<96; i++) {
-      const [x1,y1]=point(i/4,i%4 ? 114 : 111);
-      const [x2,y2]=point(i/4,i%4 ? 118 : 121);
-      add('line',{x1,y1,x2,y2,stroke:i%4 ? 'var(--grid)' : 'var(--copy)','stroke-width':i%4 ? 1 : 2});
+    function spoke(hour,inner,outer) {
+      return 'M'+point(hour,inner)+'L'+point(hour,outer);
     }
-    for (const [x,y,label] of [[160,20,'Midnight'],[308,160,'6am'],[160,300,'Noon'],[12,160,'6pm']]) {
+    ring(160,'var(--grid)','var(--face)');
+    ring(147,'var(--track)');
+    ring(99,'var(--grid)');
+    let ticks='', hours='', baseline='';
+    for(let h=0;h<24;h++) {
+      hours+=spoke(h,149,160);
+      for(let i=1;i<6;i++) ticks+=spoke(h+i/6,155,160);
+      for(let i=0;i<8;i++) baseline+=spoke(h+(i+.5)/8,105,109);
+    }
+    add('path',{d:ticks,stroke:'var(--grid)','stroke-width':1.4});
+    add('path',{d:hours,stroke:'var(--copy)','stroke-width':2});
+    for (const [x,y,label] of [[200,20,'Midnight'],[389,200,'6am'],[200,380,'Noon'],[11,200,'6pm']]) {
       add('text',{x,y,class:'hour'},label);
     }
-    const morning = interval(8,pattern.morning);
-    const later = interval(pattern.hour,pattern.afternoon);
-    const value = add('text',{x:160,y:149,class:'measure'});
-    const description = add('text',{x:160,y:188,class:'meaning'});
+    const spectrum='activity-spectrum-'+index;
+    const gradient=add('linearGradient',{id:spectrum,x1:0,y1:0,x2:1,y2:1});
+    ['#38b8bf','#318eb9','#416aca','#718eda'].forEach((color,i)=>
+      add('stop',{offset:i/3,'stop-color':color},null,gradient));
+    add('path',{d:baseline,stroke:'url(#'+spectrum+')','stroke-width':2.2});
+
+    // Each striped sector represents one hour. Both clocks use the same minutes scale.
+    const bars=[];
+    const readings=[];
+    pattern.hourly.forEach((minutes,hour)=>{
+      if (!minutes) return;
+      const group=add('g',{'data-hour':hour,'data-minutes':minutes});
+      const reading=(hour%12 || 12)+(hour<12?' am':' pm')+' · '+minutes+' min';
+      readings.push(reading);
+      add('title',{},reading,group);
+      let stripes='';
+      for(let i=0;i<8;i++) stripes+=spoke(hour+(i+.5)/8,109,109+minutes);
+      add('path',{d:stripes,class:'hour-bar',stroke:'url(#'+spectrum+')'},null,group);
+      // Echo the same hourly mean as an arc on the 24-hour scale.
+      const arc='M'+point(hour,147)+' A147 147 0 0 1 '+point(hour+minutes/60,147);
+      add('path',{d:arc,class:'hour-arc'},null,group);
+      const [cx,cy]=point(hour,156);
+      add('circle',{cx,cy,r:5.5,class:'hour-dot'},null,group);
+      bars.push({group,hour});
+    });
+    add('path',{d:'M178 148h10l4-7 6 15 6-18 5 10h13',stroke:'var(--accent)','stroke-width':3});
+    const value = add('text',{x:200,y:197,class:'measure'});
+    const description = add('text',{x:200,y:237,class:'meaning'});
     const history = document.createElement('div');
     history.className = 'workdays';
     history.setAttribute('aria-hidden','true');
@@ -167,10 +200,16 @@ if (example) {
     const frequency = pattern.count+' of '+pattern.days+' workdays';
     return (step, schedule) => {
       history.hidden = step!==0;
-      morning.setAttribute('class',step===0 ? 'interval' : 'interval secondary');
-      later.setAttribute('class',step!==2 ? 'interval' : schedule.flexible ? 'interval available' : 'interval scheduled');
+      for(const {group,hour} of bars) {
+        const focus=hour===pattern.hour;
+        group.classList.toggle('secondary',step!==0 && !focus);
+        group.classList.toggle('scheduled',step===2 && focus && !schedule.flexible);
+        group.classList.toggle('available',step===2 && focus && schedule.flexible);
+      }
       value.textContent = step===0 ? pattern.average+' min' : time;
       description.textContent = ['Avg. MVPA','Most influence',schedule.label][step];
+      dial.setAttribute('aria-label',value.textContent+' '+description.textContent+
+        '. Average MVPA by hour across '+pattern.days+' workdays. '+readings.join(', ')+'.');
       const lines = [
         ['Around '+time, frequency],
         ['Recurring '+time+' activity', frequency],
@@ -180,7 +219,7 @@ if (example) {
     };
   }
 
-  const clocks = Array.from(pair.querySelectorAll('figure'),(figure,i)=>drawClock(figure,summarise(histories[i])));
+  const clocks = Array.from(pair.querySelectorAll('figure'),(figure,i)=>drawClock(figure,summarise(histories[i]),i));
   function showQuestion(step) {
     choices.forEach((button,i)=>button.setAttribute('aria-pressed',String(step===i)));
     answers.forEach((answer,i)=>answer.hidden=step!==i);

@@ -179,15 +179,20 @@ body:has(.viewer[open]){overflow:hidden}
 .clock-pair figure{margin:0}
 .clock-pair figure+figure{border-left:1px solid var(--rule)}
 .clock-pair h3{font-size:19px;font-weight:550}
-.day-dial{display:block;width:min(100%,278px);height:auto;margin:6px auto}
+.day-dial{display:block;width:min(100%,320px);height:auto;margin:6px auto}
 .day-dial text{text-anchor:middle;dominant-baseline:central;fill:var(--copy);stroke:none}
-.day-dial .hour{font-size:18px;fill:var(--detail)}
-.day-dial .measure{font-size:38px;font-weight:600;letter-spacing:-.035em;fill:var(--ink)}
-.day-dial .meaning{font-size:20px}
-.interval{stroke:var(--accent);stroke-width:15;stroke-linecap:butt}
-.interval.secondary{stroke:var(--grid)}
-.interval.scheduled{stroke:var(--detail);stroke-dasharray:5 4}
-.interval.available{stroke:var(--mint)}
+.day-dial .hour{font-size:20px;fill:var(--detail)}
+.day-dial .measure{font-size:45px;font-weight:600;letter-spacing:-.035em;fill:var(--ink)}
+.day-dial .meaning{font-size:23px}
+.day-dial .hour-bar{stroke-width:3.1;stroke-linecap:butt}
+.day-dial .hour-arc{stroke:var(--coral);stroke-width:7}
+.day-dial .hour-dot{fill:var(--coral);stroke:var(--paper);stroke-width:2}
+.day-dial .secondary .hour-bar,.day-dial .secondary .hour-arc{stroke:var(--grid)}
+.day-dial .secondary .hour-dot{fill:var(--grid)}
+.day-dial .scheduled .hour-arc{stroke:var(--detail);stroke-dasharray:5 7;stroke-linecap:butt}
+.day-dial .scheduled .hour-dot{fill:var(--detail)}
+.day-dial .available .hour-arc{stroke:var(--mint)}
+.day-dial .available .hour-dot{fill:var(--mint)}
 .workdays:not([hidden]){display:flex;justify-content:center;gap:clamp(1px,.48vw,4px);margin:10px auto}
 .workdays span{height:clamp(5px,1.22vw,9px);aspect-ratio:1;border-radius:50%;border:1px solid var(--detail)}
 .workdays span:nth-child(5n+1):not(:first-child){margin-left:clamp(2px,1vw,8px)}
@@ -205,9 +210,9 @@ body:has(.viewer[open]){overflow:hidden}
 @media(max-width:515px){
  .clock-pair figcaption{font-size:13px;padding-inline:3px;text-wrap:balance}
  .day-dial .hour{font-size:24px}
- .day-dial .measure{font-size:42px}
- .day-dial .meaning{font-size:23px}
- .day-dial{width:99%}
+ .day-dial .measure{font-size:49px}
+ .day-dial .meaning{font-size:25px}
+ .day-dial{width:100%}
 }
 
 /* File-only editing */
