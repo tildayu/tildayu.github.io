@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research · Xiaotong (Tilda) Yu</title>
+  <meta name="description" content="Xiaotong Yu studies wearable time series, interpretable health predictions and multi-agent systems for personalised physical activity recommendations.">
+  <script>
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    let choice;
+    try { choice = localStorage.getItem('xy-theme') } catch {}
+    document.documentElement.dataset.theme = choice || (systemTheme.matches ? 'dark' : 'light');
+  </script>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="outside" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+</svg>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="index.html">Xiaotong (Tilda) Yu</a>
+  <nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#publications">Publications</a><a href="research.html" aria-current="page">Research</a><a href="teaching.html">Teaching</a><a href="experience.html">Experience</a><a href="blog.html">Blog</a></nav>
+  <button type="button" id="theme" aria-label="Dark mode" role="switch" aria-checked="false">
+    <svg viewBox="0 0 24 24" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    <svg viewBox="0 0 24 24" class="moon" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z"/></svg>
+  </button>
+ </div>
+</header>
+<main id="main" class="research">
+ <div class="wrap inner">
+  <h1>Research</h1>
+  <p class="research-lead">Two people can be active for an hour a day and have very different routines. I develop multivariate time-series models to study how several signals from wearable sensors change together over time. I draw on physical activity research to study how the timing, duration and intensity of movement help predict health outcomes. I use large language models (LLMs) to turn those insights into activity recommendations that fit each person’s goals and schedule.</p>
+  <p class="example-link"><a href="#activity-clock">Compare two workday routines in an interactive example ↓</a></p>
+  <section class="direction" id="timepad">
+   <h2>Learning time-of-day patterns from wearable data</h2>
+   <div class="topic">
+    <button type="button" class="enlarge" data-caption="TimePAD · Figure 1. Combining activity, diet and demographic data to predict a health outcome." aria-label="Enlarge TimePAD · Figure 1. Combining activity, diet and demographic data to predict a health outcome." aria-haspopup="dialog">
+     <img src="images/figures/timepad.jpg" alt="TimePAD pipeline for combining hourly physical activity, diet and demographic information">
+    </button>
+   </div>
+   <div class="finding">
+    <p>I developed <strong>TimePAD</strong> to capture patterns that daily activity totals can hide. It uses a self-supervised transformer, a model that learns by reconstructing missing parts of an hourly activity record. TimePAD combines the patterns it learns with dietary and demographic data to predict a specific health outcome.</p>
+    <p>We used cross-validation to test TimePAD on records from adolescents whose data the model had never seen during training. It achieved 82.90% accuracy, compared with 77.51% for the best alternative we tested. The timing of light activity was one of the strongest predictors.</p>
+    <p class="resources"><a href="index.html#timepad">TimePAD paper</a></p>
+   </div>
+  </section>
+  <section class="direction" id="healthcat">
+   <h2>Explaining predictions by time of day and activity intensity</h2>
+   <div class="topic">
+    <button type="button" class="enlarge" data-caption="HealthCAT · Figure 1. From wearable signals to time-specific explanations." aria-label="Enlarge HealthCAT · Figure 1. From wearable signals to time-specific explanations." aria-haspopup="dialog">
+     <img src="images/figures/healthcat.png" alt="HealthCAT encoder and interpretation blocks linking wearable recordings to time-specific explanations">
+    </button>
+   </div>
+   <div class="finding">
+    <p>I developed <strong>HealthCAT</strong>, a transformer model that estimates how much each part of a wearable recording contributes to a prediction. For physical activity, I map these scores onto a 24-hour clock. Researchers can then see, for example, whether the model relied more on light morning activity or on more intense activity later in the day.</p>
+    <p>We tested HealthCAT on activity and sleep data from 306 participants across two studies. When we kept only the readings HealthCAT ranked most highly, models generally performed better than when we kept the same number of readings at random.</p>
+    <p class="resources"><a href="index.html#healthcat">HealthCAT paper</a></p>
+   </div>
+  </section>
+  <section class="direction" id="marpa">
+   <h2>Multi-agent LLMs for personalised activity recommendations</h2>
+   <div class="topic">
+    <button type="button" class="enlarge" data-caption="MARPA · Figure 1. How the agents generate a personalised activity report." aria-label="Enlarge MARPA · Figure 1. How the agents generate a personalised activity report." aria-haspopup="dialog">
+     <img src="images/figures/marpa.png" alt="MARPA agents combining personal circumstances, dietary intake and activity patterns in a personalised report">
+    </button>
+   </div>
+   <div class="finding">
+    <p>I designed <strong>MARPA</strong> to divide the task of writing a personalised activity report among several AI agents. One agent uses HealthCAT to interpret patterns in a person’s activity. Other agents analyse their diet, goals, preferences and day-to-day constraints.</p>
+    <p>MARPA combines these findings to recommend when and how to be active. For example, a regular burst of activity at 2 pm could be part of someone’s job. Knowing their work schedule helps the system identify times when they have more choice.</p>
+    <p>Twenty physical activity experts rated the quality of the reports. MARPA’s full reports averaged 4.31 out of 5, compared with 3.20 for reports based on activity summaries. The study did not measure whether people changed their behaviour.</p>
+    <p class="resources"><a href="index.html#marpa">MARPA paper</a> <a href="index.html#chi">CHI workshop paper on dashboard design</a></p>
+   </div>
+  </section>
+  <section id="activity-clock" aria-labelledby="clock-title">
+   <p class="example-label">An interactive example</p>
+   <h2 id="clock-title">Same daily average, different work routines</h2>
+   <p>Two adults, P1 and P2, each averaged <strong>60 minutes of moderate-to-vigorous physical activity (MVPA) per workday</strong> over four weeks. What can we learn from their wearable data, and what do we need to ask them?</p>
+   <small>The clocks show 20 simulated workdays per person. The prediction example is hypothetical.</small>
+   <div class="clock-questions" role="group" aria-label="Choose a question" hidden>
+    <button type="button" aria-pressed="true" aria-controls="clock-answer"><span>1</span> When are they usually active?</button>
+    <button type="button" aria-pressed="false" aria-controls="clock-answer"><span>2</span> Which patterns influence the prediction?</button>
+    <button type="button" aria-pressed="false" aria-controls="clock-answer"><span>3</span> Which times fit their work schedules?</button>
+   </div>
+   <div id="clock-answer" aria-live="polite" aria-atomic="true">
+    <p><a href="#timepad">TimePAD</a> · Both adults are regularly active around 8 am. Their afternoon activity usually starts around 2 pm for P1 and 5 pm for P2. <span id="history-key" hidden>Each dot represents one workday. A filled dot means the person was active at their usual afternoon time.</span></p>
+    <p><a href="#healthcat">HealthCAT</a> · Imagine a model predicting a health outcome from four weeks of data. For both adults, it gives more weight to afternoon activity than to morning activity. The clocks highlight those afternoon hours.</p>
+    <p><a href="#marpa">MARPA</a> · <span id="work-context">P1 has a scheduled delivery round on foot at 2 pm. P2 chooses to run after work at 5 pm. An app could ask P1 about free time outside work and offer P2 a reminder for their usual run.</span></p>
+   </div>
+   <label class="shift-change" hidden><input type="checkbox" id="late-shift"> What if P2 now works until 6 pm?</label>
+   <div class="clock-pair" hidden>
+    <figure>
+     <h3>P1</h3>
+     <svg class="day-dial" viewBox="-16 0 352 320" aria-hidden="true"></svg>
+     <figcaption></figcaption>
+    </figure>
+    <figure>
+     <h3>P2</h3>
+     <svg class="day-dial" viewBox="-16 0 352 320" aria-hidden="true"></svg>
+     <figcaption></figcaption>
+    </figure>
+   </div>
+   <p class="clock-note">Past activity tells us when someone usually moves. Their work schedule helps explain whether they can choose that time. <a href="activity-clock.html">Read the research note →</a></p>
+  </section>
+ </div>
+ <dialog class="viewer figure-viewer" aria-label="Publication figure">
+  <form method="dialog"><button aria-label="Close figure" autofocus>×</button></form>
+  <figure><img alt=""><figcaption></figcaption></figure>
+ </dialog>
+</main>
+<footer class="wrap"><span>© Xiaotong (Tilda) Yu</span><a href="#top">Back to top</a></footer>
+</body>
+</html>

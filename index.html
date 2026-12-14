@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xiaotong (Tilda) Yu · Wearables, Digital Health &amp; HCI</title>
+  <meta name="description" content="Xiaotong Yu studies what the timing of physical activity reveals about health. Her work combines wearable data and dietary information to guide personalised activity recommendations.">
+  <script>
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    let choice;
+    try { choice = localStorage.getItem('xy-theme') } catch {}
+    document.documentElement.dataset.theme = choice || (systemTheme.matches ? 'dark' : 'light');
+  </script>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="outside" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+</svg>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="index.html">Xiaotong (Tilda) Yu</a>
+  <nav aria-label="Main"><a href="#top" aria-current="location">Home</a><a href="#publications">Publications</a><a href="research.html">Research</a><a href="teaching.html">Teaching</a><a href="experience.html">Experience</a><a href="blog.html">Blog</a></nav>
+  <button type="button" id="theme" aria-label="Dark mode" role="switch" aria-checked="false">
+    <svg viewBox="0 0 24 24" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    <svg viewBox="0 0 24 24" class="moon" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z"/></svg>
+  </button>
+ </div>
+</header>
+<main id="main" class="wrap index">
+ <section class="profile" aria-labelledby="name">
+  <div class="identity">
+   <h1 id="name">Xiaotong (Tilda) Yu</h1>
+  </div>
+  <div class="portrait">
+   <div class="photo"><img src="images/profile.jpg" alt="Xiaotong (Tilda) Yu" width="1080" height="1080"></div>
+   <div class="profiles">
+    <a href="https://scholar.google.com/citations?user=Wgf0OWEAAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 10 12 0l12 10-12 10z" fill="currentColor" stroke="none"/><circle cx="12" cy="16" r="7.5" fill="currentColor" stroke="var(--paper)" stroke-width="1.2"/></svg></a>
+    <a href="https://au.linkedin.com/in/tildayu" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="4" fill="currentColor" stroke="none"/><path d="M6.5 10v8m4-8v8m0-4.5c0-4.8 7-5.1 7 0V18M6.5 6v.25" stroke="var(--paper)" stroke-width="2.6"/></svg></a>
+    <a href="mailto:xiaotong.yu@sydney.edu.au" aria-label="Email" title="Email"><svg aria-hidden="true"><use href="#mail"/></svg></a>
+   </div>
+  </div>
+  <div class="introduction">
+   <p>I am a PhD candidate in the School of Computer Science at the University of Sydney. I model data from wearable sensors under the supervision of <a href="https://profiles.sydney.edu.au/kalina.yacef">Kalina Yacef</a> and <a href="https://profiles.sydney.edu.au/corinne.caillaud">Corinne Caillaud</a>.</p>
+   <p>My <a href="research.html">research</a> sits at the intersection of time-series modelling, digital health and human–computer interaction (HCI). I build models that explain which patterns in wearable data contribute to a health prediction. I use AI agents to turn those insights into physical activity recommendations that fit people’s daily routines.</p>
+  </div>
+ </section>
+ <section id="publications" aria-labelledby="papers-heading">
+  <div class="publication-index">
+   <h2 id="papers-heading">Publications</h2>
+   <a href="https://scholar.google.com/citations?user=Wgf0OWEAAAAJ&amp;hl=en">Google Scholar <svg aria-hidden="true"><use href="#outside"/></svg></a>
+  </div>
+  <h3 class="year">2026</h3>
+  <article class="paper" id="timepad">
+   <div class="topic">
+    <button type="button" class="enlarge" data-caption="TimePAD · Figure 1. From accelerometer recordings to healthy weight status prediction." aria-label="Enlarge TimePAD · Figure 1. From accelerometer recordings to healthy weight status prediction." aria-haspopup="dialog">
+     <img src="images/figures/timepad.jpg" alt="TimePAD pipeline for combining hourly physical activity, diet and demographic information">
+    </button>
+   </div>
+   <div class="citation">
+    <h4><a href="https://doi.org/10.1016/j.jbi.2026.105083">Predicting healthy weight status from physical activity and dietary intake: A time-aware data mining pipeline</a></h4>
+    <p><strong>Xiaotong Yu</strong>, Joshua Y. Kim, Guillaume Wattelez, Olivier Galy, Corinne Caillaud, Kalina Yacef</p>
+    <p class="venue"><em>Journal of Biomedical Informatics</em>, 181, 105083 (2026)</p>
+    <p class="resources"><a href="https://doi.org/10.1016/j.jbi.2026.105083">DOI</a> <a href="https://www.sciencedirect.com/science/article/pii/S1532046426001073">Full text</a></p>
+   </div>
+  </article>
+  <article class="paper" id="marpa">
+   <div class="topic">
+    <button type="button" class="enlarge" data-caption="MARPA · Figure 1. How the agents generate a personalised activity report." aria-label="Enlarge MARPA · Figure 1. How the agents generate a personalised activity report." aria-haspopup="dialog">
+     <img src="images/figures/marpa.png" alt="MARPA agents combining personal circumstances, dietary intake and activity patterns in a personalised report">
+    </button>
+   </div>
+   <div class="citation">
+    <h4><a href="https://arxiv.org/abs/2612.04820">MARPA: A Multi-Agent Large Language Model Framework Grounding Personalised Physical Activity Recommendations in Temporal Wearable Data</a></h4>
+    <p><strong>Xiaotong Yu</strong>, Joshua Y. Kim, HaeJin Lee, Xumou Zhang, Corinne Caillaud, Kalina Yacef</p>
+    <p class="venue">arXiv preprint, December 2026</p>
+    <p class="resources"><a href="https://arxiv.org/abs/2612.04820">arXiv</a> <a href="https://arxiv.org/pdf/2612.04820">PDF</a></p>
+   </div>
+  </article>
+  <article class="paper" id="healthcat">
+   <div class="topic">
+    <button type="button" class="enlarge" data-caption="HealthCAT · Figure 1. From wearable signals to time-specific explanations." aria-label="Enlarge HealthCAT · Figure 1. From wearable signals to time-specific explanations." aria-haspopup="dialog">
+     <img src="images/figures/healthcat.png" alt="HealthCAT encoder and interpretation blocks linking wearable recordings to time-specific explanations">
+    </button>
+   </div>
+   <div class="citation">
+    <h4><a href="https://arxiv.org/abs/2607.27635">HealthCAT: An Interpretable Encoder-only Transformer Framework for Health Indicator Prediction and Temporal Interpretation of Wearable Sensor Data</a></h4>
+    <p><strong>Xiaotong Yu</strong>, Joshua Y. Kim, HaeJin Lee, Kalina Yacef</p>
+    <p class="venue">arXiv preprint, July 2026</p>
+    <p class="resources"><a href="https://arxiv.org/abs/2607.27635">arXiv</a> <a href="https://arxiv.org/pdf/2607.27635">PDF</a></p>
+   </div>
+  </article>
+  <h3 class="year">2025</h3>
+  <article class="paper" id="chi">
+   <div class="topic">
+    <button type="button" class="enlarge" data-caption="CHI ’25 workshop poster · Methodology excerpt. Three proposed studies on physical activity and diet." aria-label="Enlarge CHI ’25 workshop poster · Methodology excerpt. Three proposed studies on physical activity and diet." aria-haspopup="dialog">
+     <img src="images/figures/chi.png" alt="Proposed study designs for prediction, interpretation and interactive visualisation">
+    </button>
+   </div>
+   <div class="citation">
+    <h4><a href="https://www.researchgate.net/publication/410840817_Mining_Physical_Activity_and_Dietary_Intake_Data_for_Guiding_Healthier_Behaviour">Mining Physical Activity and Dietary Intake Data for Guiding Healthier Behaviour</a></h4>
+    <p><strong>Xiaotong Yu</strong>, Corinne Caillaud, Kalina Yacef</p>
+    <p class="venue"><em>CHI ’25 Workshop on Envisioning the Future of Interactive Health</em>, Yokohama, Japan (2025)</p>
+    <p class="resources"><a href="https://www.researchgate.net/publication/410840817_Mining_Physical_Activity_and_Dietary_Intake_Data_for_Guiding_Healthier_Behaviour">Workshop paper</a> <a href="https://zenodo.org/records/15375517">Proceedings</a></p>
+   </div>
+  </article>
+ </section>
+ <section id="contact" class="contact">
+  <h2>Get in touch</h2>
+  <p>I welcome research collaborations and am looking for a postdoctoral position starting in the first quarter of 2027.</p>
+  <p><a href="mailto:xiaotong.yu@sydney.edu.au">xiaotong.yu@sydney.edu.au</a></p>
+ </section>
+ <dialog class="viewer figure-viewer" aria-label="Publication figure">
+  <form method="dialog"><button aria-label="Close figure" autofocus>×</button></form>
+  <figure><img alt=""><figcaption></figcaption></figure>
+ </dialog>
+</main>
+<footer class="wrap"><span>© Xiaotong (Tilda) Yu</span><a href="#top">Back to top</a></footer>
+</body>
+</html>

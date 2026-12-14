@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog · Xiaotong (Tilda) Yu</title>
+  <meta name="description" content="Photos of my dog and days spent hiking, snowboarding and longboarding.">
+  <script>
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    let choice;
+    try { choice = localStorage.getItem('xy-theme') } catch {}
+    document.documentElement.dataset.theme = choice || (systemTheme.matches ? 'dark' : 'light');
+  </script>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="outside" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+</svg>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="index.html">Xiaotong (Tilda) Yu</a>
+  <nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#publications">Publications</a><a href="research.html">Research</a><a href="teaching.html">Teaching</a><a href="experience.html">Experience</a><a href="blog.html" aria-current="page">Blog</a></nav>
+  <button type="button" id="theme" aria-label="Dark mode" role="switch" aria-checked="false">
+    <svg viewBox="0 0 24 24" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    <svg viewBox="0 0 24 24" class="moon" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z"/></svg>
+  </button>
+ </div>
+</header>
+<main id="main" class="wrap blog">
+ <div class="inner">
+  <h1>Blog</h1>
+  <div class="blog-intro">I love spending time outdoors with friends. If you’re up for a hike and a chat about research, count me in!</div>
+   <div class="album">
+    <section aria-labelledby="psychologist">
+     <h2 id="psychologist">My psychologist</h2>
+     <p>Meet my fabulous psychologist, a chubby Frenchie. She’s an excellent listener, at least until the sun hits the floor.</p>
+     <div class="photo-row">
+      <div class="photo attentive"><img src="images/dog-sunlight.jpg" alt="My dog giving me a thoughtful look in the morning sun"></div>
+      <div class="photo winter"><img src="images/dog%204.JPG" alt="My dog bundled up in a green jacket on a snowy day"></div>
+      <div class="photo nap"><img src="images/dog-nap.jpg" alt="My dog taking a nap in a patch of sunlight"></div>
+     </div>
+    </section>
+    <section aria-labelledby="hobbies">
+     <h2 id="hobbies">My hobbies</h2>
+     <p>I love hiking, snowboarding, longboarding and surfing. I’m still missing a surfing photo!</p>
+     <div class="photo-row">
+      <div class="photo hiking"><img src="images/hiking.JPG" alt="Tilda hiking on a forest trail beside a mossy rock face"></div>
+      <div class="photo snowboarding"><img src="images/snowboarding.JPG" alt="Tilda holding her snowboard on a snowy mountain"></div>
+      <div class="photo longboarding"><img src="images/longboarding.JPG" alt="Tilda riding a longboard along a tree-lined path"></div>
+     </div>
+    </section>
+   </div>
+ </div>
+</main>
+<footer class="wrap"><span>© Xiaotong (Tilda) Yu</span><a href="#top">Back to top</a></footer>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teaching · Xiaotong (Tilda) Yu</title>
+  <meta name="description" content="Xiaotong Yu teaches machine learning, data mining, human–computer interaction, usability engineering and visual data analytics at the University of Sydney.">
+  <script>
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    let choice;
+    try { choice = localStorage.getItem('xy-theme') } catch {}
+    document.documentElement.dataset.theme = choice || (systemTheme.matches ? 'dark' : 'light');
+  </script>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="outside" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+</svg>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="index.html">Xiaotong (Tilda) Yu</a>
+  <nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#publications">Publications</a><a href="research.html">Research</a><a href="teaching.html" aria-current="page">Teaching</a><a href="experience.html">Experience</a><a href="blog.html">Blog</a></nav>
+  <button type="button" id="theme" aria-label="Dark mode" role="switch" aria-checked="false">
+    <svg viewBox="0 0 24 24" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    <svg viewBox="0 0 24 24" class="moon" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z"/></svg>
+  </button>
+ </div>
+</header>
+<main id="main" class="teaching">
+ <div class="wrap inner">
+  <h1>Teaching</h1>
+  <p class="position">Associate Lecturer and Casual Academic · University of Sydney</p>
+  <div class="courses">
+   <article class="course featured" id="ml">
+    <div class="code"><a href="https://www.sydney.edu.au/units/COMP5318">COMP5318</a> / <a href="https://www.sydney.edu.au/units/COMP4318">COMP4318</a></div>
+    <div><h2>Machine Learning and Data Mining</h2>
+    <p class="organisation">Lecturer · Semester 1, 2026</p>
+    <p>Core unit · 700+ students</p></div>
+   </article>
+   <article class="course">
+    <div class="code"><a href="https://www.sydney.edu.au/units/INFO3315">INFO3315</a></div>
+    <div><h2>Human-Computer Interaction</h2>
+    <p class="organisation">Teaching Assistant · Semester 2, 2023–2025</p></div>
+   </article>
+   <article class="course">
+    <div class="code"><a href="https://www.sydney.edu.au/units/COMP5427">COMP5427</a> / <a href="https://www.sydney.edu.au/units/COMP4427">COMP4427</a></div>
+    <div><h2>Usability Engineering</h2>
+    <p class="organisation">Teaching Assistant · Semester 1, 2024–2025</p></div>
+   </article>
+   <article class="course">
+    <div class="code"><a href="https://www.sydney.edu.au/units/COMP5703">COMP5703</a></div>
+    <div><h2>Postgraduate Capstone Project</h2>
+    <p class="organisation">Supervisor and Client</p></div>
+   </article>
+   <article class="course">
+    <div class="code"><a href="https://www.sydney.edu.au/units/QBUS6860">QBUS6860</a></div>
+    <div><h2>Visual Data Analytics</h2>
+    <p class="organisation">Tutor · Semesters 1 and 2, 2026</p></div>
+   </article>
+  </div>
+ </div>
+</main>
+<footer class="wrap"><span>© Xiaotong (Tilda) Yu</span><a href="#top">Back to top</a></footer>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selected industry projects · Xiaotong (Tilda) Yu</title>
+  <meta name="description" content="Xiaotong Yu’s work at IBM China on IBM Watson, Dynamic Workflow, Orchestra and Business Continuity and Resiliency Services.">
+  <script>
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    let choice;
+    try { choice = localStorage.getItem('xy-theme') } catch {}
+    document.documentElement.dataset.theme = choice || (systemTheme.matches ? 'dark' : 'light');
+  </script>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="outside" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+</svg>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="index.html">Xiaotong (Tilda) Yu</a>
+  <nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#publications">Publications</a><a href="research.html">Research</a><a href="teaching.html">Teaching</a><a href="experience.html" aria-current="page">Experience</a><a href="blog.html">Blog</a></nav>
+  <button type="button" id="theme" aria-label="Dark mode" role="switch" aria-checked="false">
+    <svg viewBox="0 0 24 24" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    <svg viewBox="0 0 24 24" class="moon" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z"/></svg>
+  </button>
+ </div>
+</header>
+<main id="main" class="experience">
+ <div class="wrap inner">
+  <h1>Selected industry projects</h1>
+  <div class="roles">
+   <section class="role">
+    <p class="role-context">From 2012 to 2017, I worked as a senior software engineer at IBM China on software development and data science projects.</p>
+    <div class="projects">
+     <article class="project">
+      <h2>IBM Watson</h2>
+      <div class="project-meta">
+       <p>Data Scientist</p>
+       <p>China · 6 months</p>
+      </div>
+      <p class="project-description">I worked on IBM Watson, a question-answering system and a precursor to watsonx. The Dalian team focused on extracting information from unstructured “dark data” that organisations collected but rarely used.</p>
+     </article>
+     <article class="project">
+      <h2>Dynamic Workflow</h2>
+      <div class="project-meta">
+       <p>PI</p>
+       <p>Global · 2.5 years</p>
+      </div>
+      <p class="project-description">Dynamic Workflow was a platform as a service (PaaS) for configuring business applications. Customers could select predefined workflows, assign roles and permissions, and customise dashboards for their teams.</p>
+     </article>
+     <article class="project">
+      <h2>Orchestra</h2>
+      <div class="project-meta">
+       <p>Senior Software Engineer</p>
+       <p>France · 2.5 years</p>
+      </div>
+      <p class="project-description">Orchestra helped administrators manage online education across organisations. They could set up training sessions, manage user accounts and track each session’s progress in one web application.</p>
+     </article>
+     <article class="project">
+      <h2>Business Continuity and Resiliency Services (BCRS)</h2>
+      <div class="project-meta">
+       <p>Software Engineer</p>
+       <p>Global · 2.5 years</p>
+      </div>
+      <p class="project-description">IBM data centre teams in several countries used this multilingual application to manage access, handle requests for quotations, generate reports and monitor alerts.</p>
+     </article>
+    </div>
+   </section>
+  </div>
+ </div>
+</main>
+<footer class="wrap"><span>© Xiaotong (Tilda) Yu</span><a href="#top">Back to top</a></footer>
+</body>
+</html>

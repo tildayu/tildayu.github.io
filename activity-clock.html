@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What does a workday average leave out? · Xiaotong (Tilda) Yu</title>
+  <meta name="description" content="How two work schedules change what we can learn from the same daily average of physical activity.">
+  <script>
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    let choice;
+    try { choice = localStorage.getItem('xy-theme') } catch {}
+    document.documentElement.dataset.theme = choice || (systemTheme.matches ? 'dark' : 'light');
+  </script>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="outside" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+</svg>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="index.html">Xiaotong (Tilda) Yu</a>
+  <nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#publications">Publications</a><a href="research.html" aria-current="location">Research</a><a href="teaching.html">Teaching</a><a href="experience.html">Experience</a><a href="blog.html">Blog</a></nav>
+  <button type="button" id="theme" aria-label="Dark mode" role="switch" aria-checked="false">
+    <svg viewBox="0 0 24 24" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    <svg viewBox="0 0 24 24" class="moon" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z"/></svg>
+  </button>
+ </div>
+</header>
+<main id="main" class="wrap post">
+ <article class="inner">
+  <a class="back" href="research.html#activity-clock">← Back to the activity clock</a>
+  <h1>What does a workday average leave out?</h1>
+  <time datetime="2026-12">December 2026</time>
+  <p class="opening">Consider four weeks of wearable data from two adults, P1 and P2. Across 20 simulated workdays, both average 60 minutes of moderate-to-vigorous physical activity (MVPA) per workday. The averages match, but each person has a distinct routine.</p>
+  <p>Both are regularly active around 8 am. P1 is also active around 2 pm on 17 of the 20 workdays. P2 is active around 5 pm on 16 of those days.</p>
+  <h2>What can a model learn from repeated observations?</h2>
+  <p>In <a href="research.html#timepad">TimePAD</a>, I studied how patterns of physical activity across days help predict a health outcome. <a href="research.html#healthcat">HealthCAT</a> traces a prediction back to specific parts of a recording. Grouping those contributions by hour lets us see which times of day consistently matter to the model.</p>
+  <p>Suppose the model relies most heavily on P1’s activity around 2 pm. That tells us how the model made its prediction. But can P1 choose what to do at 2 pm?</p>
+  <h2>What changes when we ask about work?</h2>
+  <p>P1 explains that walking a delivery route is part of the job. P2 chooses to run at 5 pm after work. A 5 pm reminder might suit P2, while P1 might prefer to choose a time outside work.</p>
+  <p>Now imagine P2 starts a shift that ends at 6 pm. The model has the same four weeks of records, but a 5 pm reminder no longer fits. This is why <a href="research.html#marpa">MARPA</a> combines patterns learned from past activity with the person’s current goals, preferences and constraints.</p>
+  <p><a href="research.html#activity-clock">Compare the two workday routines →</a></p>
+ </article>
+</main>
+<footer class="wrap"><span>© Xiaotong (Tilda) Yu</span><a href="#top">Back to top</a></footer>
+</body>
+</html>
