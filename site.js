@@ -195,7 +195,7 @@ if (example) {
     });
     add('path',{d:'M178 148h10l4-7 6 15 6-18 5 10h13',stroke:'var(--accent)','stroke-width':3});
     const value = add('text',{x:200,y:197,class:'measure'});
-    const description = add('text',{x:200,y:237,class:'meaning'});
+    const description = add('text',{x:200,y:237,class:'meaning',lengthAdjust:'spacingAndGlyphs'});
     const history = document.createElement('div');
     history.className = 'workdays';
     history.setAttribute('aria-hidden','true');
@@ -217,7 +217,9 @@ if (example) {
         group.classList.toggle('available',step===2 && focus && schedule.flexible);
       }
       value.textContent = step===0 ? pattern.average+' min' : time;
-      description.textContent = ['Avg. MVPA','Most influence',schedule.label][step];
+      description.textContent = ['Avg. MVPA','Contributes most',schedule.label][step];
+      if (step===1) description.setAttribute('textLength','168');
+      else description.removeAttribute('textLength');
       dial.setAttribute('aria-label',value.textContent+' '+description.textContent+
         '. Average MVPA by hour across '+pattern.days+' workdays. '+readings.join(', ')+'.');
       const lines = [
