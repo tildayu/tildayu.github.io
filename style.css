@@ -3,14 +3,14 @@
   color-scheme:light;
   --paper:#fff; --ink:#22262b; --copy:#32373c; --accent:#2757b4;
   --rule:#dfe3e6; --detail:#606972; --soft:#f0f5f6;
-  --face:#fff; --grid:#c2ccda; --track:#dce5ed; --mint:#00806e; --coral:#e05d38;
+  --face:#fff; --grid:#c2ccda; --track:#dce5ed; --mint:#00806e; --coral:#e05d38; --violet:#8146bf;
   --fill:var(--accent); --text-on-fill:var(--paper);
 }
 :root[data-theme=dark] {
   color-scheme:dark;
   --paper:#191b1e; --ink:#f3f5f7; --copy:#dce0e3; --accent:#98bcff;
   --rule:#393f45; --detail:#b0b8be; --soft:#282f35;
-  --face:#202932; --grid:#586477; --track:#36414d; --mint:#45d7c4; --coral:#ff9875;
+  --face:#202932; --grid:#586477; --track:#36414d; --mint:#45d7c4; --coral:#ff9875; --violet:#d3a2ff;
 }
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--paper);color:var(--copy);font:16px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -184,15 +184,30 @@ body:has(.viewer[open]){overflow:hidden}
 .day-dial .hour{font-size:20px;fill:var(--detail)}
 .day-dial .measure{font-size:45px;font-weight:600;letter-spacing:-.035em;fill:var(--ink)}
 .day-dial .meaning{font-size:23px}
-.day-dial .hour-bar{stroke-width:3.1;stroke-linecap:butt}
-.day-dial .hour-arc{stroke:var(--coral);stroke-width:7}
-.day-dial .hour-dot{fill:var(--coral);stroke:var(--paper);stroke-width:2}
-.day-dial .secondary .hour-bar,.day-dial .secondary .hour-arc{stroke:var(--grid)}
-.day-dial .secondary .hour-dot{fill:var(--grid)}
-.day-dial .scheduled .hour-arc{stroke:var(--detail);stroke-dasharray:5 7;stroke-linecap:butt}
-.day-dial .scheduled .hour-dot{fill:var(--detail)}
-.day-dial .available .hour-arc{stroke:var(--mint)}
-.day-dial .available .hour-dot{fill:var(--mint)}
+.day-dial .activity-curve{stroke:var(--accent);stroke-width:3.2}
+.day-dial .hour-dot,.day-dial .work-marker,.day-dial .focus-marker{stroke:var(--face);stroke-width:2;fill:var(--coral)}
+.day-dial .secondary,.day-dial :is(.scheduled,.model-focus) .hour-dot,.day-dial .work-marker,.day-dial .focus-marker{display:none}
+.day-dial .model-focus .focus-marker{display:block;fill:var(--violet)}
+.day-dial .scheduled .work-marker{display:block;fill:var(--detail)}
+.day-dial .available .hour-dot{fill:var(--face);stroke:var(--mint);stroke-width:4}
+.clock-key:not([hidden]){
+ display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 24px;
+ margin:20px auto 0;font-size:.9rem;line-height:1.4;color:var(--copy)
+}
+.clock-key span:not([hidden]){display:inline-flex;align-items:center;gap:8px;text-wrap:balance}
+.clock-key svg{width:24px;height:16px;flex:none;stroke:var(--accent);stroke-width:2.6;fill:color-mix(in srgb,var(--accent) 26%,transparent)}
+.clock-key span:where(:not(:first-child))::before{
+ content:"";box-sizing:border-box;width:10px;height:10px;flex:none;
+ background:var(--coral);border-radius:50%
+}
+.clock-key .key-focus::before{border-radius:1px;background:var(--violet);transform:rotate(45deg)}
+.clock-key .key-work::before{border-radius:2px;background:var(--detail)}
+.clock-key .key-free::before{background:none;border:2px solid var(--mint)}
+@media(max-width:730px){
+ .clock-key:not([hidden]){justify-content:flex-start;gap:8px 16px}
+ .clock-key span:first-child{width:100%}
+ .clock-key span:where(:not(:first-child))::before{margin-inline:7px}
+}
 .workdays:not([hidden]){display:flex;justify-content:center;gap:clamp(1px,.48vw,4px);margin:10px auto}
 .workdays span{height:clamp(5px,1.22vw,9px);aspect-ratio:1;border-radius:50%;border:1px solid var(--detail)}
 .workdays span:nth-child(5n+1):not(:first-child){margin-left:clamp(2px,1vw,8px)}

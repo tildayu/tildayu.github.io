@@ -88,6 +88,7 @@ if (example) {
   const questions = example.querySelector('.clock-questions');
   const choices = Array.from(questions.querySelectorAll('button'));
   const answers = Array.from(example.querySelectorAll('#clock-answer p'));
+  const key = example.querySelector('.clock-key');
   const pair = example.querySelector('.clock-pair');
   const lateShift = $('#late-shift');
   const workContext = $('#work-context');
@@ -147,26 +148,38 @@ if (example) {
     }
     ring(160,'var(--grid)','var(--face)');
     ring(147,'var(--track)');
-    ring(99,'var(--grid)');
-    let ticks='', hours='', baseline='';
+    let ticks='', hours='';
     for(let h=0;h<24;h++) {
       hours+=spoke(h,149,160);
       for(let i=1;i<6;i++) ticks+=spoke(h+i/6,155,160);
-      for(let i=0;i<8;i++) baseline+=spoke(h+(i+.5)/8,105,109);
     }
     add('path',{d:ticks,stroke:'var(--grid)','stroke-width':1.4});
     add('path',{d:hours,stroke:'var(--copy)','stroke-width':2});
     for (const [x,y,label] of [[200,20,'Midnight'],[389,200,'6am'],[200,380,'Noon'],[11,200,'6pm']]) {
       add('text',{x,y,class:'hour'},label);
     }
-    const spectrum='activity-spectrum-'+index;
-    const gradient=add('linearGradient',{id:spectrum,x1:0,y1:0,x2:1,y2:1});
-    ['#38b8bf','#318eb9','#416aca','#718eda'].forEach((color,i)=>
-      add('stop',{offset:i/3,'stop-color':color},null,gradient));
-    add('path',{d:baseline,stroke:'url(#'+spectrum+')','stroke-width':2.2});
+    // Join the 24 hourly means with a smooth radial curve. The cosine blend
+    // passes through each reading without adding peaks between observations.
+    const base=103;
+    const scale=1.15;
+    const ridge=[];
+    pattern.hourly.forEach((minutes,hour)=>{
+      const next=pattern.hourly[(hour+1)%24];
+      for(let i=0;i<24;i++) {
+        const t=i/24;
+        const blend=(1-Math.cos(Math.PI*t))/2;
+        const height=minutes+(next-minutes)*blend;
+        ridge.push(point(hour+t,base+scale*height).map(x=>x.toFixed(2)));
+      }
+    });
+    const shade='peak-shade-'+index;
+    const gradient=add('radialGradient',{id:shade,gradientUnits:'userSpaceOnUse',cx:200,cy:200,r:145});
+    add('stop',{offset:base/145,'stop-color':'var(--accent)','stop-opacity':.18},null,gradient);
+    add('stop',{offset:1,'stop-color':'var(--accent)','stop-opacity':.85},null,gradient);
+    add('path',{d:'M'+ridge.join('L')+'Z',class:'activity-curve',fill:'url(#'+shade+')'});
+    ring(base-1,'var(--accent)','var(--face)');
 
-    // Each striped sector represents one hour. Both clocks use the same minutes scale.
-    const bars=[];
+    const markers=[];
     const readings=[];
     pattern.hourly.forEach((minutes,hour)=>{
       if (!minutes) return;
@@ -174,15 +187,11 @@ if (example) {
       const reading=(hour%12 || 12)+(hour<12?' am':' pm')+' · '+minutes+' min';
       readings.push(reading);
       add('title',{},reading,group);
-      let stripes='';
-      for(let i=0;i<8;i++) stripes+=spoke(hour+(i+.5)/8,109,109+minutes);
-      add('path',{d:stripes,class:'hour-bar',stroke:'url(#'+spectrum+')'},null,group);
-      // Echo the same hourly mean as an arc on the 24-hour scale.
-      const arc='M'+point(hour,147)+' A147 147 0 0 1 '+point(hour+minutes/60,147);
-      add('path',{d:arc,class:'hour-arc'},null,group);
-      const [cx,cy]=point(hour,156);
-      add('circle',{cx,cy,r:5.5,class:'hour-dot'},null,group);
-      bars.push({group,hour});
+      const [cx,cy]=point(hour,151);
+      add('circle',{cx,cy,r:7,class:'hour-dot'},null,group);
+      add('rect',{x:cx-7,y:cy-7,width:14,height:14,rx:2,class:'work-marker'},null,group);
+      add('path',{d:'M0 -10L10 0L0 10L-10 0Z',transform:'translate('+cx+' '+cy+')',class:'focus-marker'},null,group);
+      markers.push({group,hour});
     });
     add('path',{d:'M178 148h10l4-7 6 15 6-18 5 10h13',stroke:'var(--accent)','stroke-width':3});
     const value = add('text',{x:200,y:197,class:'measure'});
@@ -200,9 +209,10 @@ if (example) {
     const frequency = pattern.count+' of '+pattern.days+' workdays';
     return (step, schedule) => {
       history.hidden = step!==0;
-      for(const {group,hour} of bars) {
+      for(const {group,hour} of markers) {
         const focus=hour===pattern.hour;
         group.classList.toggle('secondary',step!==0 && !focus);
+        group.classList.toggle('model-focus',step===1 && focus);
         group.classList.toggle('scheduled',step===2 && focus && !schedule.flexible);
         group.classList.toggle('available',step===2 && focus && schedule.flexible);
       }
@@ -223,6 +233,10 @@ if (example) {
   function showQuestion(step) {
     choices.forEach((button,i)=>button.setAttribute('aria-pressed',String(step===i)));
     answers.forEach((answer,i)=>answer.hidden=step!==i);
+    key.querySelector('.key-hours').hidden=step!==0;
+    key.querySelector('.key-focus').hidden=step!==1;
+    key.querySelector('.key-work').hidden=step!==2;
+    key.querySelector('.key-free').hidden=step!==2 || lateShift.checked;
     lateShift.parentElement.hidden=step!==2;
     if (step===2) workContext.textContent=lateShift.checked ? changedSchedule : usualSchedule;
     clocks[0](step,{label:'At work',activity:'Delivery round',constraint:'Fixed schedule',flexible:false});
@@ -235,6 +249,7 @@ if (example) {
   showQuestion(0);
   $('#history-key').hidden=false;
   questions.hidden=false;
+  key.hidden=false;
   pair.hidden=false;
 }
 
