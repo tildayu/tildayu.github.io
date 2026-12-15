@@ -12,8 +12,8 @@
     document.documentElement.dataset.theme = choice || (systemTheme.matches ? 'dark' : 'light');
   </script>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=routines1">
-  <script src="site.js?v=routines1" defer></script>
+  <link rel="stylesheet" href="style.css?v=intensity1">
+  <script src="site.js?v=intensity1" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -81,21 +81,30 @@
    <p class="example-label">An interactive example</p>
    <h2 id="clock-title">Same daily average, different work routines</h2>
    <p>Two adults, P1 and P2, each averaged <strong>60 minutes of moderate-to-vigorous physical activity (MVPA) per workday</strong> over four weeks. What can we learn from their wearable data, and what do we need to ask them?</p>
-   <small>The clocks show 20 simulated workdays per person. The prediction example is hypothetical.</small>
+   <small>The clocks show 20 simulated workdays per person, from 6 am to 10 pm. The prediction example is hypothetical.</small>
    <div class="clock-questions" role="group" aria-label="Choose a question" hidden>
     <button type="button" aria-pressed="true" aria-controls="clock-answer"><span>1</span> When are they usually active?</button>
     <button type="button" aria-pressed="false" aria-controls="clock-answer"><span>2</span> Which patterns contribute to the prediction?</button>
     <button type="button" aria-pressed="false" aria-controls="clock-answer"><span>3</span> Which times fit their work schedules?</button>
    </div>
+   <div class="intensity-panel" hidden>
+    <div class="intensity-options" role="group" aria-label="Compare activity patterns on both clocks">
+     <button type="button" data-series="all" aria-pressed="true">All</button>
+     <button type="button" data-series="MVPA" aria-pressed="false" aria-label="MVPA, moderate-to-vigorous physical activity">MVPA</button>
+     <button type="button" data-series="LPA" aria-pressed="false" aria-label="LPA, light physical activity">LPA</button>
+     <button type="button" data-series="SED" aria-pressed="false" aria-label="SED, sedentary time">SED</button>
+    </div>
+    <small>Select a single curve to explore MVPA, light physical activity (LPA) or sedentary time (SED).</small>
+   </div>
    <div id="clock-answer" aria-live="polite" aria-atomic="true">
-    <p><a href="#timepad">TimePAD</a> · Both adults have a morning peak around 8 am and smaller peaks at lunchtime and in the evening. P1 is most active around 2 pm and P2 around 5 pm. <span id="history-key" hidden>Each dot represents one workday. A filled dot means the person was active at their usual afternoon time.</span></p>
-    <p><a href="#healthcat">HealthCAT</a> · Imagine a model predicting a health outcome from four weeks of data. For both adults, it gives more weight to afternoon activity than to morning activity. The clocks highlight those afternoon hours.</p>
+    <p><a href="#timepad">TimePAD</a> · <span id="activity-summary">Both adults have a morning MVPA peak around 8 am. P1’s largest MVPA peak is at 2 pm and P2’s at 5 pm.</span> <span id="history-key" hidden>Each filled dot below the clock marks a workday with MVPA at that afternoon hour.</span></p>
+    <p><a href="#healthcat">HealthCAT</a> · Imagine a model predicting a health outcome from four weeks of data. For both adults, it gives more weight to afternoon MVPA than to morning MVPA. The clocks highlight those afternoon hours.</p>
     <p><a href="#marpa">MARPA</a> · <span id="work-context">P1 has a scheduled delivery round on foot at 2 pm. P2 chooses to run after work at 5 pm. An app could ask P1 about free time outside work and offer P2 a reminder for their usual run.</span></p>
    </div>
    <label class="shift-change" hidden><input type="checkbox" id="late-shift"> What if P2 now works until 6 pm?</label>
    <div class="clock-key" role="group" aria-label="How to read the clocks" hidden>
-    <span><svg viewBox="0 0 28 18" aria-hidden="true"><path d="M1 16C8 16 9 2 14 2S20 16 27 16" /></svg>Peak height = average MVPA (min/hour)</span>
-    <span class="key-hours">Two highest hourly averages</span>
+    <span><svg viewBox="0 0 28 18" aria-hidden="true"><path d="M1 16C8 16 9 2 14 2S20 16 27 16" /></svg><span id="height-key">Height = average minutes per hour</span></span>
+    <span class="key-hours">Two highest MVPA averages</span>
     <span class="key-focus" hidden>Hour contributing most to the prediction</span>
     <span class="key-work" hidden>Fixed work time</span>
     <span class="key-free" hidden>Flexible time</span>
