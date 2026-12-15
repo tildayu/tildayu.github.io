@@ -12,8 +12,8 @@
     document.documentElement.dataset.theme = choice || (systemTheme.matches ? 'dark' : 'light');
   </script>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=peaks2">
-  <script src="site.js?v=peaks2" defer></script>
+  <link rel="stylesheet" href="style.css?v=routines1">
+  <script src="site.js?v=routines1" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -88,14 +88,14 @@
     <button type="button" aria-pressed="false" aria-controls="clock-answer"><span>3</span> Which times fit their work schedules?</button>
    </div>
    <div id="clock-answer" aria-live="polite" aria-atomic="true">
-    <p><a href="#timepad">TimePAD</a> · Both adults are regularly active around 8 am. Their afternoon activity usually starts around 2 pm for P1 and 5 pm for P2. <span id="history-key" hidden>Each dot represents one workday. A filled dot means the person was active at their usual afternoon time.</span></p>
+    <p><a href="#timepad">TimePAD</a> · Both adults have a morning peak around 8 am and smaller peaks at lunchtime and in the evening. P1 is most active around 2 pm and P2 around 5 pm. <span id="history-key" hidden>Each dot represents one workday. A filled dot means the person was active at their usual afternoon time.</span></p>
     <p><a href="#healthcat">HealthCAT</a> · Imagine a model predicting a health outcome from four weeks of data. For both adults, it gives more weight to afternoon activity than to morning activity. The clocks highlight those afternoon hours.</p>
     <p><a href="#marpa">MARPA</a> · <span id="work-context">P1 has a scheduled delivery round on foot at 2 pm. P2 chooses to run after work at 5 pm. An app could ask P1 about free time outside work and offer P2 a reminder for their usual run.</span></p>
    </div>
    <label class="shift-change" hidden><input type="checkbox" id="late-shift"> What if P2 now works until 6 pm?</label>
    <div class="clock-key" role="group" aria-label="How to read the clocks" hidden>
     <span><svg viewBox="0 0 28 18" aria-hidden="true"><path d="M1 16C8 16 9 2 14 2S20 16 27 16" /></svg>Peak height = average MVPA (min/hour)</span>
-    <span class="key-hours">Hours with MVPA</span>
+    <span class="key-hours">Two highest hourly averages</span>
     <span class="key-focus" hidden>Hour contributing most to the prediction</span>
     <span class="key-work" hidden>Fixed work time</span>
     <span class="key-free" hidden>Flexible time</span>

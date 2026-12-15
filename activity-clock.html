@@ -38,10 +38,11 @@
   <h1>What does a workday average leave out?</h1>
   <time datetime="2026-12">December 2026</time>
   <p class="opening">Consider four weeks of wearable data from two adults, P1 and P2. Across 20 simulated workdays, both average 60 minutes of moderate-to-vigorous physical activity (MVPA) per workday. The averages match, but each person has a distinct routine.</p>
-  <p>Both are regularly active around 8 am. P1 is also active around 2 pm on 17 of the 20 workdays. P2 is active around 5 pm on 16 of those days.</p>
+  <p>Both adults have a morning peak around 8 am and smaller peaks at lunchtime and in the evening. Their busiest hours differ. P1 was active around 2 pm on 17 of the 20 workdays. P2 was active around 5 pm on 16 of those days.</p>
+  <p>How much activity does each peak represent? Across all 20 workdays, P1 averaged 20 minutes of MVPA between 2 and 3 pm. P2 averaged 22 minutes between 5 and 6 pm. Both averages include days with no MVPA during that hour.</p>
   <h2>What can a model learn from repeated observations?</h2>
-  <p>In <a href="research.html#timepad">TimePAD</a>, I studied how patterns of physical activity across days help predict a health outcome. <a href="research.html#healthcat">HealthCAT</a> traces a prediction back to specific parts of a recording. Grouping those contributions by hour lets us see which times of day consistently matter to the model.</p>
-  <p>Suppose the model relies most heavily on P1’s activity around 2 pm. That tells us how the model made its prediction. But can P1 choose what to do at 2 pm?</p>
+  <p>In <a href="research.html#timepad">TimePAD</a>, I studied how patterns of activity across the day help predict health outcomes. For each hour and intensity level, the model learns from how long a person was active and how many separate bouts they recorded. The clocks illustrate one part of that information by showing the average minutes of MVPA in each hour.</p>
+  <p>The busiest hour may contribute very little to a prediction. <a href="research.html#healthcat">HealthCAT</a> helps identify which parts of the recording the model relied on. In this example, suppose P1’s activity around 2 pm contributed most. Can P1 choose what to do at that time?</p>
   <h2>What changes when we ask about work?</h2>
   <p>P1 explains that walking a delivery route is part of the job. P2 chooses to run at 5 pm after work. A 5 pm reminder might suit P2, while P1 might prefer to choose a time outside work.</p>
   <p>Now imagine P2 starts a shift that ends at 6 pm. The model has the same four weeks of records, but a 5 pm reminder no longer fits. This is why <a href="research.html#marpa">MARPA</a> combines patterns learned from past activity with the person’s current goals, preferences and constraints.</p>

@@ -95,34 +95,79 @@ if (example) {
   const usualSchedule = workContext.textContent;
   const changedSchedule = 'P2’s past records still show a 5 pm running pattern, but P2 now works until 6 pm. Instead of sending the usual reminder, the app could ask whether a later run would fit. P1’s delivery round stays the same.';
 
-  // Simulated workdays. Each entry gives the afternoon start hour and minutes of MVPA.
-  // The clocks summarise the historical pattern. Model attributions are illustrative.
-  const morningMinutes = [15,20,25,15,25, 20,25,15,20,20, 25,15,20,20,20, 15,25,20,15,25];
+  // Each row is one simulated workday. Columns contain minutes of MVPA
+  // per hour from 06:00 to 21:59. The remaining hours are zero.
+  const firstHour = 6;
   const histories = [
-    [[14,40],[14,35],[14,45],[15,40],[14,40],
-     [14,40],[14,45],[14,35],[14,40],[14,40],
-     [14,35],[15,35],[14,45],[14,40],[14,40],
-     [14,40],[14,45],[14,35],[15,45],[14,40]],
-    [[17,45],[18,35],[17,40],[17,35],[17,40],
-     [17,40],[17,35],[17,45],[17,40],[18,45],
-     [17,35],[17,45],[18,40],[17,40],[17,40],
-     [18,40],[17,45],[17,35],[17,40],[17,40]]
+    {
+      // P1. Illustrative model contribution, specified separately from activity volume.
+      focusHour:14,
+      days:[
+        //6   7   8   9  10  11  12  13  14  15  16  17  18  19  20  21
+        [ 0,  7, 11,  3,  0,  0,  7,  0, 23,  6,  0,  0,  8,  6,  3,  4],
+        [ 0,  2,  0,  0,  0,  0,  8,  7, 20,  8,  0,  0,  2,  0,  0,  0],
+        [ 0,  6, 11,  4,  0,  6,  2,  0, 19,  0,  0,  0,  4,  3,  0,  0],
+        [ 0,  5,  9,  6,  3,  0,  2,  0,  0, 18,  0,  0,  3,  7,  0,  0],
+        [ 0,  0,  8,  7,  0,  0,  0,  0, 29,  6,  0,  0,  4,  0,  4,  0],
+        [ 0,  0, 10,  0,  0,  0,  3,  0, 21,  6,  0,  0, 12,  6,  0,  0],
+        [ 6, 10, 12,  0,  4,  0,  3,  0, 24,  4,  0,  0,  4,  9,  0,  0],
+        [ 0,  2,  8,  4,  0,  0, 10,  0, 26,  0,  0,  0,  0,  0,  0,  0],
+        [ 0,  2, 10,  5,  0,  0,  4,  0, 20,  5,  0,  0,  4,  0,  0,  0],
+        [ 0,  3,  8,  0,  0,  4,  5,  4, 24,  0,  1,  4,  4,  0,  0,  0],
+        [ 0,  0,  6,  0,  0,  0,  7,  5, 25,  7,  0,  0,  7,  0,  0,  0],
+        [ 3,  7, 12,  0,  6,  2,  7,  0,  0, 22,  5,  4,  6,  4,  0,  0],
+        [ 0,  0, 13,  4,  0,  5,  3,  0, 21,  0,  4,  0,  1,  0,  0,  0],
+        [ 0,  5, 16,  0,  0,  5,  6,  4, 22,  0,  0,  0,  0,  0,  0,  0],
+        [ 0,  4, 15,  0,  0,  0,  7,  5, 23,  7,  8,  0,  4,  2,  0,  0],
+        [ 0,  4, 13,  0,  0,  0,  7,  0, 27,  1,  5,  0,  5,  0,  0,  0],
+        [ 0,  0, 21,  0,  0,  0,  6,  3, 25,  8,  0,  0,  4,  0,  6,  0],
+        [ 0,  0, 12,  0,  0,  0,  5,  4, 25,  0,  0,  0,  8,  0,  4,  0],
+        [ 3,  5,  0,  0,  0,  7,  8,  5,  0, 21,  0,  8,  5,  1,  0,  0],
+        [ 0,  0,  5,  0,  0,  0,  0,  0, 26,  0,  4,  0,  3,  5,  0,  0]
+      ]
+    },
+    {
+      // P2. Illustrative model contribution, specified separately from activity volume.
+      focusHour:17,
+      days:[
+        //6   7   8   9  10  11  12  13  14  15  16  17  18  19  20  21
+        [ 0,  0,  8,  5,  0,  0,  5,  8,  0,  0,  0, 28,  1,  5,  7,  0],
+        [ 0,  0, 10,  0,  0,  4,  6,  0,  0,  5,  0,  0, 19,  0,  2,  0],
+        [ 0,  0,  9,  5,  0,  0,  7,  0,  0,  0,  0, 32,  2,  0,  0,  0],
+        [ 0,  0,  6,  5,  0,  4,  9,  2,  0,  5,  0, 25,  0,  0,  5,  0],
+        [ 0,  3,  6,  5,  0,  0,  7,  7,  0,  0,  5, 23,  3,  0,  5,  0],
+        [ 0,  0, 15,  6,  0,  7,  6,  0,  0,  0,  5, 33,  0,  3,  2,  0],
+        [ 0,  7, 11,  6,  0,  0,  5,  2,  0,  0,  0, 27,  0,  0,  3,  0],
+        [ 4,  0,  0,  7,  0,  0,  9,  2,  0,  0,  0, 21,  2,  0,  0,  7],
+        [ 3,  6,  0,  4,  0,  0,  3,  0,  0,  0,  6, 28,  3,  0,  2,  0],
+        [ 0,  0, 13,  6,  0,  0,  5,  0,  0,  0,  0,  0, 25,  7,  6,  0],
+        [ 0,  5,  9,  1,  0,  0, 14,  5,  0,  0,  0, 28,  2,  4,  7,  0],
+        [ 0,  3, 10,  2,  4,  0,  8,  0,  6,  0,  0, 28,  0,  0,  3,  0],
+        [ 0,  0, 14,  0,  0,  0,  8,  5,  0,  0,  0,  0, 20,  0,  0,  0],
+        [ 5,  0,  8,  0,  5,  0,  8,  0,  0,  0,  0, 32,  2,  7,  0,  0],
+        [ 0,  7, 15,  0,  0,  0,  7,  0,  3,  0,  0, 26,  2,  4,  8,  0],
+        [ 0,  0, 11,  4,  0,  0,  0,  0,  0,  0,  5,  0, 23,  0,  0,  0],
+        [ 7,  0,  8,  5,  0,  0,  5,  3,  4,  0,  4, 27,  0,  0,  5,  0],
+        [ 0,  0, 11,  0,  0,  0,  0,  3,  0,  0,  0, 28,  1,  0,  4,  0],
+        [ 0,  2, 11,  0,  0,  0, 10,  0,  0,  0,  0, 29,  2,  0,  4,  3],
+        [ 0,  0,  5,  0,  0,  0,  8,  9,  0,  0,  0, 25,  0,  0,  6,  3]
+      ]
+    }
   ];
-  function summarise(records) {
-    const counts = new Map();
+  function summarise({days,focusHour}) {
     const totals = Array(24).fill(0);
-    records.forEach(([hour,minutes],i) => {
-      totals[8] += morningMinutes[i];
-      totals[hour] += minutes;
-      counts.set(hour,(counts.get(hour) || 0) + 1);
-    });
-    const [hour,count] = [...counts].sort((a,b) => b[1]-a[1])[0];
-    // Include zero-activity days in each hourly mean so the bars sum to the daily average.
-    const hourly = totals.map(minutes => minutes / records.length);
+    for (const day of days) {
+      day.forEach((minutes,i) => { totals[firstHour+i] += minutes; });
+    }
+    // Include days with zero minutes at a given hour in its mean.
+    const hourly = totals.map(minutes => minutes / days.length);
+    const peaks = hourly.map((_,h)=>h).sort((a,b)=>hourly[b]-hourly[a]).slice(0,2);
+    const hour = peaks[0];
+    const matches = days.map(day => day[hour-firstHour] > 0);
     return {
-      hour, count, hourly, days:records.length,
-      matches:records.map(([h])=>h===hour),
-      average:hourly.reduce((sum,minutes)=>sum+minutes,0)
+      hourly, peaks, hour, focusHour, matches, days:days.length,
+      count:matches.filter(Boolean).length,
+      average:totals.reduce((sum,minutes)=>sum+minutes,0)/days.length
     };
   }
 
@@ -158,17 +203,23 @@ if (example) {
     for (const [x,y,label] of [[200,20,'Midnight'],[389,200,'6am'],[200,380,'Noon'],[11,200,'6pm']]) {
       add('text',{x,y,class:'hour'},label);
     }
-    // Join the 24 hourly means with a smooth radial curve. The cosine blend
-    // passes through each reading without adding peaks between observations.
+    // Use one scale for both people. Monotone cubic interpolation follows
+    // each rise and fall without creating peaks between hourly observations.
     const base=103;
-    const scale=1.15;
+    const scale=1.8;
     const ridge=[];
+    const slopes=pattern.hourly.map((value,h,levels)=>{
+      const left=value-levels[(h+23)%24];
+      const right=levels[(h+1)%24]-value;
+      return left*right>0 ? 2*left*right/(left+right) : 0;
+    });
     pattern.hourly.forEach((minutes,hour)=>{
-      const next=pattern.hourly[(hour+1)%24];
+      const next=(hour+1)%24;
       for(let i=0;i<24;i++) {
         const t=i/24;
-        const blend=(1-Math.cos(Math.PI*t))/2;
-        const height=minutes+(next-minutes)*blend;
+        const blend=t*t*(3-2*t);
+        const height=minutes+(pattern.hourly[next]-minutes)*blend+
+          t*(1-t)*((1-t)*slopes[hour]-t*slopes[next]);
         ridge.push(point(hour+t,base+scale*height).map(x=>x.toFixed(2)));
       }
     });
@@ -182,7 +233,7 @@ if (example) {
     const markers=[];
     const readings=[];
     pattern.hourly.forEach((minutes,hour)=>{
-      if (!minutes) return;
+      if (!pattern.peaks.includes(hour) && hour!==pattern.focusHour) return;
       const group=add('g',{'data-hour':hour,'data-minutes':minutes});
       const reading=(hour%12 || 12)+(hour<12?' am':' pm')+' · '+minutes+' min';
       readings.push(reading);
@@ -205,13 +256,15 @@ if (example) {
       history.append(day);
     }
     caption.before(history);
-    const time = (pattern.hour-12)+' pm';
+    const timeLabel = hour => (hour%12 || 12)+(hour<12?' am':' pm');
     const frequency = pattern.count+' of '+pattern.days+' workdays';
     return (step, schedule) => {
       history.hidden = step!==0;
+      const selectedHour = step===1 ? pattern.focusHour : pattern.hour;
+      const time = timeLabel(selectedHour);
       for(const {group,hour} of markers) {
-        const focus=hour===pattern.hour;
-        group.classList.toggle('secondary',step!==0 && !focus);
+        const focus=hour===selectedHour;
+        group.classList.toggle('secondary',step===0 ? !pattern.peaks.includes(hour) : !focus);
         group.classList.toggle('model-focus',step===1 && focus);
         group.classList.toggle('scheduled',step===2 && focus && !schedule.flexible);
         group.classList.toggle('available',step===2 && focus && schedule.flexible);
@@ -221,7 +274,7 @@ if (example) {
       if (step===1) description.setAttribute('textLength','168');
       else description.removeAttribute('textLength');
       dial.setAttribute('aria-label',value.textContent+' '+description.textContent+
-        '. Average MVPA by hour across '+pattern.days+' workdays. '+readings.join(', ')+'.');
+        '. Two highest hourly averages across '+pattern.days+' workdays. '+readings.join(', ')+'.');
       const lines = [
         ['Around '+time, frequency],
         ['Recurring '+time+' activity', frequency],
