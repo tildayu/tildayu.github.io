@@ -182,53 +182,21 @@ body:has(.viewer[open]){overflow:hidden}
 .day-dial{display:block;width:min(100%,320px);height:auto;margin:6px auto}
 .day-dial text{text-anchor:middle;dominant-baseline:central;fill:var(--copy);stroke:none}
 .day-dial .hour{font-size:20px;fill:var(--detail)}
-.day-dial .measure{font-size:41px;font-weight:600;letter-spacing:-.035em;fill:var(--ink)}
+.day-dial .measure{font-size:45px;font-weight:600;letter-spacing:-.035em;fill:var(--ink)}
 .day-dial .meaning{font-size:23px}
-/* Shared colour and line keys for the activity controls and both clocks. */
-#activity-clock{--light-activity:#007d71;--sedentary:#a16104}
-[data-theme=dark] #activity-clock{--light-activity:#51d8c0;--sedentary:#ffc365}
-#activity-clock [data-series="MVPA"]{--series:var(--accent)}
-#activity-clock [data-series="LPA"]{--series:var(--light-activity)}
-#activity-clock [data-series="SED"]{--series:var(--sedentary)}
-.intensity-panel{text-align:center;margin:16px auto}
-.intensity-options{display:inline-flex;max-width:100%;border:1px solid var(--grid);border-radius:7px;background:var(--paper)}
-.intensity-options button{-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;gap:7px;padding:6px 17px;min-height:44px;color:var(--ink);font-size:.95rem;line-height:1.25}
-.intensity-options button:first-child{border-radius:6px 0 0 6px}
-.intensity-options button:last-child{border-radius:0 6px 6px 0}
-.intensity-options button+button{border-left:1px solid var(--grid)}
-.intensity-options button:hover{background:var(--soft)}
-.intensity-options [aria-pressed=true]{background:var(--soft);font-weight:600;box-shadow:inset 0 -3px var(--series,var(--accent))}
-.intensity-options button:where(:not(:first-child))::before{content:"";width:22px;border-top:3px solid var(--series)}
-.intensity-options button[data-series="LPA"]::before{border-top-style:dashed}
-.intensity-options button[data-series="SED"]::before{border-top-style:dotted}
-.intensity-options button[data-series][aria-pressed=true]::before{border-top-style:solid}
-.intensity-panel small{text-wrap:balance}
-.day-dial path[data-series]{stroke:var(--series)}
-.day-dial .activity-curve{stroke:var(--series);stroke-width:3.5}
-.day-dial.combined [data-series="LPA"] .activity-curve{stroke-dasharray:8 6}
-.day-dial.combined [data-series="SED"] .activity-curve{stroke-dasharray:1 7;stroke-width:4}
-.day-dial.combined .curve-area{opacity:.13}
-.day-dial.combined [data-series="MVPA"] .curve-area{opacity:1}
-.day-dial .markers{stroke:var(--face);stroke-width:2;fill:var(--coral)}
-.day-dial .focus-marker{fill:var(--violet)}
-.day-dial .work-marker{fill:var(--detail)}
-.day-dial .free-marker{fill:var(--face);stroke:var(--mint);stroke-width:4}
-@media(max-width:515px){
- .intensity-options{display:grid;grid-template-columns: .65fr 1.25fr 1fr 1fr}
- .intensity-options button{padding-inline:3px;gap:5px;font-size:.9rem}
- .intensity-options button:not(:first-child)::before{width:15px;flex-shrink:0}
- .day-dial .activity-curve{stroke-width:4.3}
-}
-@media(max-width:370px){
- .intensity-options button{flex-direction:column;gap:4px}
-}
+.day-dial .activity-curve{stroke:var(--accent);stroke-width:3.2}
+.day-dial .hour-dot,.day-dial .work-marker,.day-dial .focus-marker{stroke:var(--face);stroke-width:2;fill:var(--coral)}
+.day-dial .secondary,.day-dial :is(.scheduled,.model-focus) .hour-dot,.day-dial .work-marker,.day-dial .focus-marker{display:none}
+.day-dial .model-focus .focus-marker{display:block;fill:var(--violet)}
+.day-dial .scheduled .work-marker{display:block;fill:var(--detail)}
+.day-dial .available .hour-dot{fill:var(--face);stroke:var(--mint);stroke-width:4}
 .clock-key:not([hidden]){
  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 24px;
  margin:20px auto 0;font-size:.9rem;line-height:1.4;color:var(--copy)
 }
-.clock-key>span:not([hidden]){display:inline-flex;align-items:center;gap:8px;text-wrap:balance}
-.clock-key svg{width:24px;height:16px;flex:none;stroke:var(--series);stroke-width:2.6;fill:color-mix(in srgb,var(--series) 26%,transparent)}
-.clock-key>span:where(:not(:first-child))::before{
+.clock-key span:not([hidden]){display:inline-flex;align-items:center;gap:8px;text-wrap:balance}
+.clock-key svg{width:24px;height:16px;flex:none;stroke:var(--accent);stroke-width:2.6;fill:color-mix(in srgb,var(--accent) 26%,transparent)}
+.clock-key span:where(:not(:first-child))::before{
  content:"";box-sizing:border-box;width:10px;height:10px;flex:none;
  background:var(--coral);border-radius:50%
 }
@@ -238,7 +206,7 @@ body:has(.viewer[open]){overflow:hidden}
 @media(max-width:730px){
  .clock-key:not([hidden]){justify-content:flex-start;gap:8px 16px}
  .clock-key span:first-child{width:100%}
- .clock-key>span:where(:not(:first-child))::before{margin-inline:7px}
+ .clock-key span:where(:not(:first-child))::before{margin-inline:7px}
 }
 .workdays:not([hidden]){display:flex;justify-content:center;gap:clamp(1px,.48vw,4px);margin:10px auto}
 .workdays span{height:clamp(5px,1.22vw,9px);aspect-ratio:1;border-radius:50%;border:1px solid var(--detail)}
@@ -257,7 +225,7 @@ body:has(.viewer[open]){overflow:hidden}
 @media(max-width:515px){
  .clock-pair figcaption{font-size:13px;padding-inline:3px;text-wrap:balance}
  .day-dial .hour{font-size:24px}
- .day-dial .measure{font-size:44px}
+ .day-dial .measure{font-size:49px}
  .day-dial .meaning{font-size:25px}
  .day-dial{width:100%}
 }

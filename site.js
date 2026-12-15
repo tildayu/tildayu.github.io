@@ -89,15 +89,6 @@ if (example) {
   const choices = Array.from(questions.querySelectorAll('button'));
   const answers = Array.from(example.querySelectorAll('#clock-answer p'));
   const key = example.querySelector('.clock-key');
-  const intensityPanel = example.querySelector('.intensity-panel');
-  const filters = intensityPanel.querySelectorAll('button');
-  const summary = $('#activity-summary');
-  const summaries = {
-    MVPA:summary.textContent,
-    LPA:'Light activity, such as a slow walk, peaks around 3 pm for P1 and 6 pm for P2. P1 averages 110 more minutes of light activity per workday.',
-    SED:'Sedentary time includes sitting at a desk. From 2 to 3 pm, P2 averages about 52 sedentary minutes, compared with 14 for P1.'
-  };
-  let selected = 'all';
   const pair = example.querySelector('.clock-pair');
   const lateShift = $('#late-shift');
   const workContext = $('#work-context');
@@ -105,14 +96,12 @@ if (example) {
   const changedSchedule = 'P2’s past records still show a 5 pm running pattern, but P2 now works until 6 pm. Instead of sending the usual reminder, the app could ask whether a later run would fit. P1’s delivery round stays the same.';
 
   // Each row is one simulated workday. Columns contain minutes of MVPA
-  // per hour from 06:00 to 21:59. Light activity is simulated as an hourly
-  // mean over the same period. Overnight hours are outside the example.
+  // per hour from 06:00 to 21:59. The remaining hours are zero.
   const firstHour = 6;
   const histories = [
     {
       // P1. Illustrative model contribution, specified separately from activity volume.
       focusHour:14,
-      lpa:[18,31,22,29,21,24,18,28,26,33,25,17,23,16,11,8],
       days:[
         //6   7   8   9  10  11  12  13  14  15  16  17  18  19  20  21
         [ 0,  7, 11,  3,  0,  0,  7,  0, 23,  6,  0,  0,  8,  6,  3,  4],
@@ -140,7 +129,6 @@ if (example) {
     {
       // P2. Illustrative model contribution, specified separately from activity volume.
       focusHour:17,
-      lpa:[12,24,20,13,7,10,25,11,7,12,15,13,27,19,16,9],
       days:[
         //6   7   8   9  10  11  12  13  14  15  16  17  18  19  20  21
         [ 0,  0,  8,  5,  0,  0,  5,  8,  0,  0,  0, 28,  1,  5,  7,  0],
@@ -166,20 +154,21 @@ if (example) {
       ]
     }
   ];
-  function summarise({days,focusHour,lpa}) {
-    // Count zero-MVPA days in each mean. The three means add to 60 minutes
-    // per observed hour. Sedentary time excludes the unobserved night.
-    const mvpa = lpa.map((_,i)=>days.reduce((sum,day)=>sum+day[i],0)/days.length);
-    const sed = mvpa.map((minutes,i)=>60-minutes-lpa[i]);
-    const series = {MVPA:mvpa,LPA:lpa,SED:sed};
-    const metrics = {};
-    for(const [name,hourly] of Object.entries(series)) {
-      const peaks=hourly.map((_,i)=>i).sort((a,b)=>hourly[b]-hourly[a]).slice(0,2);
-      const average=Math.round(hourly.reduce((sum,minutes)=>sum+minutes,0));
-      metrics[name]={hourly,peaks,average};
+  function summarise({days,focusHour}) {
+    const totals = Array(24).fill(0);
+    for (const day of days) {
+      day.forEach((minutes,i) => { totals[firstHour+i] += minutes; });
     }
-    const matches=days.map(day=>day[metrics.MVPA.peaks[0]]>0);
-    return {metrics,focusHour,matches,days:days.length,count:matches.filter(Boolean).length};
+    // Include days with zero minutes at a given hour in its mean.
+    const hourly = totals.map(minutes => minutes / days.length);
+    const peaks = hourly.map((_,h)=>h).sort((a,b)=>hourly[b]-hourly[a]).slice(0,2);
+    const hour = peaks[0];
+    const matches = days.map(day => day[hour-firstHour] > 0);
+    return {
+      hourly, peaks, hour, focusHour, matches, days:days.length,
+      count:matches.filter(Boolean).length,
+      average:totals.reduce((sum,minutes)=>sum+minutes,0)/days.length
+    };
   }
 
   function drawClock(figure, pattern, index) {
@@ -214,43 +203,49 @@ if (example) {
     for (const [x,y,label] of [[200,20,'Midnight'],[389,200,'6am'],[200,380,'Noon'],[11,200,'6pm']]) {
       add('text',{x,y,class:'hour'},label);
     }
-    // One radial scale for both adults and all three intensities. The plot
-    // stops at 22:00 rather than connecting across the unobserved night.
-    const base=90;
-    const scale=(145-base)/60;
-    ring(base,'var(--grid)');
-    const curves={};
-    for(const name of ['SED','LPA','MVPA']) {
-      const {hourly}=pattern.metrics[name];
-      const group=add('g',{'data-series':name,class:'activity-series'});
-      curves[name]=group;
-      const ridge=[];
-      // Use the same smooth interpolation across all series so intermediate
-      // values also sum to one hour. The last observation covers 21:00–22:00.
-      hourly.forEach((minutes,i)=>{
-        const next=hourly[i+1] ?? minutes;
-        for(let k=0;k<24;k++) {
-          const t=k/24;
-          const height=minutes+(next-minutes)*t*t*(3-2*t);
-          ridge.push(point(firstHour+i+t,base+scale*height).map(x=>x.toFixed(2)));
-        }
-      });
-      const end=firstHour+hourly.length;
-      ridge.push(point(end,base+scale*hourly.at(-1)));
-      const line='M'+ridge.join('L');
-      const area=line+'L'+point(end,base)+'A'+base+' '+base+' 0 1 0 '+point(firstHour,base)+'Z';
-      const shade='shade-'+name+'-'+index;
-      const gradient=add('radialGradient',{id:shade,gradientUnits:'userSpaceOnUse',cx:200,cy:200,r:145},null,group);
-      add('stop',{offset:base/145,'stop-color':'var(--series)','stop-opacity':.18},null,gradient);
-      add('stop',{offset:1,'stop-color':'var(--series)','stop-opacity':.85},null,gradient);
-      add('path',{d:area,class:'curve-area',stroke:'none',fill:'url(#'+shade+')'},null,group);
-      add('path',{d:line,class:'activity-curve'},null,group);
-    }
-    const timeLabel = hour => (hour%12 || 12)+(hour<12?' am':' pm');
-    const roundMinutes = n => Math.round(n*10)/10;
-    const markerLayer=add('g',{class:'markers'});
-    const pulse=add('path',{d:'M178 148h10l4-7 6 15 6-18 5 10h13',stroke:'var(--accent)','stroke-width':3});
-    const value = add('text',{x:200,y:197,class:'measure',lengthAdjust:'spacingAndGlyphs'});
+    // Use one scale for both people. Monotone cubic interpolation follows
+    // each rise and fall without creating peaks between hourly observations.
+    const base=103;
+    const scale=1.8;
+    const ridge=[];
+    const slopes=pattern.hourly.map((value,h,levels)=>{
+      const left=value-levels[(h+23)%24];
+      const right=levels[(h+1)%24]-value;
+      return left*right>0 ? 2*left*right/(left+right) : 0;
+    });
+    pattern.hourly.forEach((minutes,hour)=>{
+      const next=(hour+1)%24;
+      for(let i=0;i<24;i++) {
+        const t=i/24;
+        const blend=t*t*(3-2*t);
+        const height=minutes+(pattern.hourly[next]-minutes)*blend+
+          t*(1-t)*((1-t)*slopes[hour]-t*slopes[next]);
+        ridge.push(point(hour+t,base+scale*height).map(x=>x.toFixed(2)));
+      }
+    });
+    const shade='peak-shade-'+index;
+    const gradient=add('radialGradient',{id:shade,gradientUnits:'userSpaceOnUse',cx:200,cy:200,r:145});
+    add('stop',{offset:base/145,'stop-color':'var(--accent)','stop-opacity':.18},null,gradient);
+    add('stop',{offset:1,'stop-color':'var(--accent)','stop-opacity':.85},null,gradient);
+    add('path',{d:'M'+ridge.join('L')+'Z',class:'activity-curve',fill:'url(#'+shade+')'});
+    ring(base-1,'var(--accent)','var(--face)');
+
+    const markers=[];
+    const readings=[];
+    pattern.hourly.forEach((minutes,hour)=>{
+      if (!pattern.peaks.includes(hour) && hour!==pattern.focusHour) return;
+      const group=add('g',{'data-hour':hour,'data-minutes':minutes});
+      const reading=(hour%12 || 12)+(hour<12?' am':' pm')+' · '+minutes+' min';
+      readings.push(reading);
+      add('title',{},reading,group);
+      const [cx,cy]=point(hour,151);
+      add('circle',{cx,cy,r:7,class:'hour-dot'},null,group);
+      add('rect',{x:cx-7,y:cy-7,width:14,height:14,rx:2,class:'work-marker'},null,group);
+      add('path',{d:'M0 -10L10 0L0 10L-10 0Z',transform:'translate('+cx+' '+cy+')',class:'focus-marker'},null,group);
+      markers.push({group,hour});
+    });
+    add('path',{d:'M178 148h10l4-7 6 15 6-18 5 10h13',stroke:'var(--accent)','stroke-width':3});
+    const value = add('text',{x:200,y:197,class:'measure'});
     const description = add('text',{x:200,y:237,class:'meaning',lengthAdjust:'spacingAndGlyphs'});
     const history = document.createElement('div');
     history.className = 'workdays';
@@ -261,51 +256,29 @@ if (example) {
       history.append(day);
     }
     caption.before(history);
+    const timeLabel = hour => (hour%12 || 12)+(hour<12?' am':' pm');
     const frequency = pattern.count+' of '+pattern.days+' workdays';
-    return (step, schedule, view) => {
-      const name = view==='all' ? 'MVPA' : view;
-      const {hourly,peaks,average}=pattern.metrics[name];
-      const mainHour = step===1 ? pattern.focusHour : firstHour+peaks[0];
-      const time = timeLabel(mainHour);
-      history.hidden=step!==0 || name!=='MVPA';
-      dial.classList.toggle('combined',view==='all');
-      for(const [series,group] of Object.entries(curves)) {
-        group.style.display=view==='all' || series===name ? '' : 'none';
+    return (step, schedule) => {
+      history.hidden = step!==0;
+      const selectedHour = step===1 ? pattern.focusHour : pattern.hour;
+      const time = timeLabel(selectedHour);
+      for(const {group,hour} of markers) {
+        const focus=hour===selectedHour;
+        group.classList.toggle('secondary',step===0 ? !pattern.peaks.includes(hour) : !focus);
+        group.classList.toggle('model-focus',step===1 && focus);
+        group.classList.toggle('scheduled',step===2 && focus && !schedule.flexible);
+        group.classList.toggle('available',step===2 && focus && schedule.flexible);
       }
-      pulse.setAttribute('data-series',name);
-      markerLayer.replaceChildren();
-      const marked = step===0 ? peaks.map(i=>firstHour+i) : [mainHour];
-      for(const hour of marked) {
-        const [cx,cy]=point(hour,153);
-        const group=add('g',{'data-hour':hour},null,markerLayer);
-        const minutes=roundMinutes(hourly[hour-firstHour]);
-        add('title',{},timeLabel(hour)+' · '+minutes+' min '+name,group);
-        if(step===1) {
-          add('path',{d:'M0 -10L10 0L0 10L-10 0Z',transform:'translate('+cx+' '+cy+')',class:'focus-marker'},null,group);
-        } else if(step===2 && !schedule.flexible) {
-          add('rect',{x:cx-7,y:cy-7,width:14,height:14,rx:2,class:'work-marker'},null,group);
-        } else {
-          add('circle',{cx,cy,r:7,class:step===2?'free-marker':'hour-dot'},null,group);
-        }
-      }
-      value.textContent = step===0 ? average+' min' : time;
-      if (step===0 && average>=100) value.setAttribute('textLength','148');
-      else value.removeAttribute('textLength');
-      description.textContent = ['Avg. '+name,'Contributes most',schedule.label][step];
-      if (step===1) description.setAttribute('textLength','148');
+      value.textContent = step===0 ? pattern.average+' min' : time;
+      description.textContent = ['Avg. MVPA','Contributes most',schedule.label][step];
+      if (step===1) description.setAttribute('textLength','168');
       else description.removeAttribute('textLength');
-      const shown=view==='all' ? Object.keys(pattern.metrics) : [name];
-      const readings=shown.map(type=>{
-        const data=pattern.metrics[type];
-        return type+' averages '+data.average+' minutes per workday. Highest hourly averages at '+
-          data.peaks.map(i=>timeLabel(firstHour+i)+' ('+roundMinutes(data.hourly[i])+' minutes)').join(' and ')+'.';
-      });
-      dial.setAttribute('aria-label',value.textContent+' '+description.textContent+'. '+readings.join(' '));
+      dial.setAttribute('aria-label',value.textContent+' '+description.textContent+
+        '. Two highest hourly averages across '+pattern.days+' workdays. '+readings.join(', ')+'.');
       const lines = [
-        name==='MVPA' ? ['Around '+time,frequency] :
-          ['Peak at '+time,roundMinutes(hourly[peaks[0]])+' min that hour'],
-        ['Recurring '+time+' activity',frequency],
-        [schedule.activity,schedule.constraint]
+        ['Around '+time, frequency],
+        ['Recurring '+time+' activity', frequency],
+        [schedule.activity, schedule.constraint]
       ][step];
       caption.replaceChildren(lines[0],document.createElement('br'),lines[1]);
     };
@@ -315,33 +288,21 @@ if (example) {
   function showQuestion(step) {
     choices.forEach((button,i)=>button.setAttribute('aria-pressed',String(step===i)));
     answers.forEach((answer,i)=>answer.hidden=step!==i);
-    const view=step===0 ? selected : 'MVPA';
-    const name=view==='all' ? 'MVPA' : view;
-    intensityPanel.hidden=step!==0;
-    filters.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.series===selected)));
-    summary.textContent=summaries[name];
-    $('#history-key').hidden=name!=='MVPA';
-    $('#height-key').textContent=view==='all' ? 'Height = average minutes per hour' : 'Height = average '+name+' (min/hour)';
-    key.dataset.series=name;
-    key.querySelector('.key-hours').textContent='Two highest '+name+' averages';
     key.querySelector('.key-hours').hidden=step!==0;
     key.querySelector('.key-focus').hidden=step!==1;
     key.querySelector('.key-work').hidden=step!==2;
     key.querySelector('.key-free').hidden=step!==2 || lateShift.checked;
     lateShift.parentElement.hidden=step!==2;
     if (step===2) workContext.textContent=lateShift.checked ? changedSchedule : usualSchedule;
-    clocks[0](step,{label:'At work',activity:'Delivery round',constraint:'Fixed schedule',flexible:false},view);
+    clocks[0](step,{label:'At work',activity:'Delivery round',constraint:'Fixed schedule',flexible:false});
     clocks[1](step,lateShift.checked
       ? {label:'At work',activity:'Shift ends at 6 pm',constraint:'Ask about a later run',flexible:false}
-      : {label:'After work',activity:'Usual running time',constraint:'Flexible schedule',flexible:true},view);
+      : {label:'After work',activity:'Usual running time',constraint:'Flexible schedule',flexible:true});
   }
   choices.forEach((button,i)=>button.addEventListener('click',()=>showQuestion(i)));
-  filters.forEach(button=>button.addEventListener('click',()=>{
-    selected=button.dataset.series;
-    showQuestion(0);
-  }));
   lateShift.addEventListener('change',()=>showQuestion(2));
   showQuestion(0);
+  $('#history-key').hidden=false;
   questions.hidden=false;
   key.hidden=false;
   pair.hidden=false;
